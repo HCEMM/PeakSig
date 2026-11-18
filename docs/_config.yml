@@ -1,0 +1,4 @@
+title: PeakSig command-line tool
+description: Fast genomic-region enrichment and overlap matrices against BEDXP2 reference collections
+theme: jekyll-theme-minimal
+show_downloads: true

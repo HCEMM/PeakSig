@@ -1,0 +1,27 @@
+[package]
+name = "peaksig"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Fast genomic-region enrichment and overlap matrices against BEDXP2 reference collections"
+default-run = "peaksig"
+autobins = false
+
+[[bin]]
+name = "peaksig"
+path = "src/main.rs"
+
+[[bin]]
+name = "peaksig_matrix"
+path = "src/bin/peaksig_matrix.rs"
+
+[[bin]]
+name = "bedxp2_inspect"
+path = "src/bin/bedxp2_inspect.rs"
+
+[dependencies]
+anyhow = "1"
+memmap2 = "0.9"
+rayon = "1.10"
+libc = "0.2"
+statrs = "0.17"

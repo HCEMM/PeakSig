@@ -1,0 +1,7 @@
+/target/
+/results/
+*.bedxp2
+*.tmp
+.DS_Store
+__pycache__/
+*.py[cod]
