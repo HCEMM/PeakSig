@@ -5,7 +5,6 @@ dataset="${1:-sclc_cell_line}"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_dir="$(cd "${script_dir}/.." && pwd)"
 example_root="${PEAKSIG_EXAMPLE_DATABASE:-${repo_dir}/../example_database}"
-dataset_dir="${example_root}/${dataset}"
 output_dir="${repo_dir}/results"
 
 case "${dataset}" in
@@ -17,20 +16,21 @@ case "${dataset}" in
     ;;
 esac
 
-if [[ ! -f "${dataset_dir}/bed_files.txt" ]]; then
-  echo "Missing ${dataset_dir}/bed_files.txt" >&2
-  echo "Place example_database beside this repository or set PEAKSIG_EXAMPLE_DATABASE." >&2
-  exit 1
-fi
-
 mkdir -p "${output_dir}"
 output_path="${output_dir}/${dataset}.bedxp2"
+dataset_dir="$(python3 "${script_dir}/example_inputs.py" "${example_root}" "${dataset}" "${output_dir}/.datasets")"
+chrom_sizes="${repo_dir}/examples/hg38.main.chromsizes"
 
 (
   cd "${dataset_dir}"
+  track_args=()
+  if [[ -f bed_manifest.csv ]]; then
+    track_args+=(--bed-manifest bed_manifest.csv)
+  fi
   python3 "${repo_dir}/scripts/build_bedxp2.py" \
     --bed-list bed_files.txt \
-    --chromsizes "${repo_dir}/examples/hg38.fa.sizes" \
+    "${track_args[@]}" \
+    --chromsizes "${chrom_sizes}" \
     --bin-size 500 \
     --threads "${PEAKSIG_BUILD_THREADS:-8}" \
     --out "${output_path}"

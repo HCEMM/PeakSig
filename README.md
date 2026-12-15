@@ -26,8 +26,8 @@ This repository contains the standalone Rust engine, the BEDXP2 index builder, s
 Install [Rust](https://www.rust-lang.org/tools/install) 1.85 or newer, then run:
 
 ```bash
-git clone <repository-url> peaksig
-cd peaksig
+git clone https://github.com/HCEMM/PeakSig.git peaksig_tool
+cd peaksig_tool
 cargo build --release --locked
 ```
 
@@ -39,13 +39,13 @@ The compiled commands are written to `target/release/`:
 
 ### 2. Build an example database
 
-If the adjacent `example_database/` directory is available, build the SCLC reference index with:
+Download `sclc_cell_line.zip` from [Databases for PeakSig on Zenodo](https://doi.org/10.5281/zenodo.24687467) and build the SCLC reference index directly:
 
 ```bash
-./scripts/build_example_database.sh sclc_cell_line
+PEAKSIG_EXAMPLE_DATABASE=/absolute/path/to/zenodo-downloads ./scripts/build_example_database.sh sclc_cell_line
 ```
 
-This reads `../example_database/sclc_cell_line/bed_files.txt` and writes `results/sclc_cell_line.bedxp2`. The example database contains hg38 tracks, so the bundled hg38 chromosome sizes are used.
+The script writes `results/sclc_cell_line.bedxp2`. All Zenodo examples use the same bundled 24-chromosome hg38 sizes. The script also accepts an unpacked `sclc_cell_line/` folder. If the downloads are in the sibling `example_database/` directory, omit `PEAKSIG_EXAMPLE_DATABASE`.
 
 ### 3. Run enrichment
 
@@ -108,4 +108,4 @@ PeakSig is intended for downstream interpretation of genomic interval sets. Enri
 
 ## Citation and license
 
-Citation and software-license information should be added when the PeakSig manuscript and public repository are released. Until a license is added, the source remains under the default copyright terms of its authors.
+PeakSig is licensed under the [GNU General Public License, version 3](LICENSE). Citation information will be added when the manuscript is released.

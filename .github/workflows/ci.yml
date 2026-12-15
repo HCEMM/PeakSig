@@ -19,3 +19,4 @@ jobs:
       - run: cargo build --release --locked
       - run: ./scripts/smoke_test.sh
       - run: python3 -m py_compile scripts/build_bedxp2.py
+      - run: python3 -m unittest discover -s scripts -p 'test_example_inputs.py' -v

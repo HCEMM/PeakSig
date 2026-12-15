@@ -6,6 +6,7 @@ import gzip
 import shutil
 import struct
 import argparse
+import csv
 import tempfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from typing import Dict, List, Tuple
@@ -147,6 +148,27 @@ def collect_bed_inputs(beds=None, bed_list=None) -> List[Tuple[str, str]]:
         raise FileNotFoundError(f"Some BED files do not exist:\n{msg}")
 
     return [(track_name_from_path(p), p) for p in unique_paths]
+
+
+def apply_bed_manifest(tracks, manifest_path, root="."):
+    """Keep the original track names when exported BED filenames differ."""
+    with open(manifest_path, newline="", encoding="utf-8-sig") as handle:
+        rows = list(csv.DictReader(handle))
+    if len(rows) != len(tracks):
+        raise ValueError(f"{manifest_path} must describe every BED file exactly once")
+    named_tracks = []
+    for i, (row, (_, path)) in enumerate(zip(rows, tracks)):
+        if (
+            row.get("track_id") != str(i)
+            or not row.get("bed_file")
+            or os.path.realpath(os.path.join(root, row["bed_file"])) != os.path.realpath(path)
+            or not row.get("track_name", "").strip()
+        ):
+            raise ValueError(f"{manifest_path} does not match BED list entry {i}: {path}")
+        named_tracks.append((row["track_name"], path))
+    if len({name for name, _ in named_tracks}) != len(named_tracks):
+        raise ValueError(f"{manifest_path} must use unique track names")
+    return named_tracks
 
 
 class StringTableBuilder:
@@ -715,6 +737,10 @@ def main():
         help="Text file containing BED paths, one per line"
     )
     ap.add_argument(
+        "--bed-manifest",
+        help="Optional CSV with track_id, track_name and bed_file in the same order as the BED list"
+    )
+    ap.add_argument(
         "--chromsizes",
         required=True,
         help="Chromsizes file, e.g. hg38.main.chromsizes"
@@ -748,6 +774,11 @@ def main():
         ap.error("Provide either --beds and/or --bed-list")
 
     tracks = collect_bed_inputs(args.beds, args.bed_list)
+    if args.bed_manifest:
+        try:
+            tracks = apply_bed_manifest(tracks, args.bed_manifest)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
     print(f"[INFO] Collected {len(tracks)} BED tracks")
 
     build_bedxp2_full_mt(

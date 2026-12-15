@@ -33,7 +33,9 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
-    let include_track_stats = args.get(7).is_some_and(|arg| arg == "--include-track-stats");
+    let include_track_stats = args
+        .get(7)
+        .is_some_and(|arg| arg == "--include-track-stats");
     if args.len() != 7 && !(args.len() == 8 && include_track_stats) {
         eprintln!("Usage:");
         eprintln!("  {USAGE}");
