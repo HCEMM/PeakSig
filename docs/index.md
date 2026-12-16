@@ -4,6 +4,8 @@
 
 # PeakSig
 
+> **Under development.** Features, defaults, and documentation may change.
+
 PeakSig is a fast genomic-region enrichment and annotation framework for comparing one or more BED-like query sets with indexed reference collections.
 
 For the browser interface and its four redistributable demonstration collections, see the sibling [`peaksig_website`](../../peaksig_website) repository.

@@ -4,6 +4,8 @@
 
 # PeakSig command-line tool
 
+> **Under development.** Features, defaults, and documentation may change.
+
 PeakSig is a downstream genomic-region enrichment and annotation engine. It compares BED-like query regions with large collections of indexed genomic tracks and can also generate sparse locus-by-track overlap matrices.
 
 This repository contains the standalone Rust engine, the BEDXP2 index builder, small query examples, and documentation suitable for a GitHub repository or GitHub Pages site. The Streamlit interface is maintained in the sibling [`peaksig_website`](../peaksig_website) repository.
